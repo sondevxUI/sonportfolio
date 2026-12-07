@@ -61,7 +61,7 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;background:rad
 #home{background:linear-gradient(135deg,#102f4f,#134c78,#2a6db5)}
 #cv{background:linear-gradient(135deg,#0e304f,#174774,#3483b1)}
 #services{background:linear-gradient(135deg,#0e384f,#13607d,#2c7fb5)}
-#about{background:linear-gradient(135deg,#102e4f,#165a80,#3a89c0)}
+#petersonportfolio{background:linear-gradient(135deg,#102e4f,#165a80,#3a89c0)}
 #projects{background:linear-gradient(135deg,#102a45,#1d5278,#3c7cbc)}
 #contact{background:linear-gradient(135deg,#081c34,#163e68,#2f6aa0)}
 .section.alt{background:linear-gradient(180deg,rgba(255,255,255,0.01),transparent)}
@@ -104,6 +104,10 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;background:rad
 .project-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
 .project{background:rgba(255,255,255,0.05);padding:1.2rem;border-radius:16px;box-shadow:0 14px 40px rgba(0,0,0,0.18);transition:transform .3s ease,box-shadow .3s ease;animation:fadeLift 8s ease-in-out infinite}
 .project:hover{transform:translateY(-6px);box-shadow:0 20px 48px rgba(0,0,0,0.25)}
+.project .tech{color:var(--accent);font-size:.9rem;margin:.75rem 0}
+.project-links{display:flex;gap:1rem;margin:.75rem 0 0}
+.project-links a{color:var(--accent);text-decoration:none;font-weight:600}
+.project-links a:hover{text-decoration:underline}
 
 .contact-form{display:grid;gap:.6rem;max-width:480px}
 .contact-form input,.contact-form textarea{width:100%;padding:.6rem;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:var(--text)}
