@@ -3,10 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap">
     <link rel="stylesheet" href="style.css">
     <title>Peterson Portfolio</title>
 </head>
 <body>
+    <div class="progress" aria-hidden="true"></div>
     <header class="site-header">
         <div class="sidebar">
             <button class="menu-toggle" aria-label="Toggle navigation" type="button">
@@ -27,8 +30,8 @@
             <section id="home" class="hero">
                 <div class="hero-inner">
                     <div class="hero-text">
-                        <h1>Hi — I'm Peterson.</h1>
-                        <p class="lead">I'm a Full-Stack Web & App Developer.</p>
+                        <h1>Hi — I'm <span class="name">Peterson.</span></h1>
+                        <p class="role">I'm a <span id="typed">Full-Stack Web &amp; App Developer</span></p>
                         <p class="lead">I build responsive and user-friendly web applications using modern technologies, that bring products to life. My support method will transform your brilliant ideas into a real prototype, then into a profitable business. Reach out to me and together we actualise what was once a dream.</p>
                         <p><a class="cta" href="#projects">See my work</a></p>
                     </div>
@@ -353,11 +356,58 @@
         window.addEventListener('scroll', updateActiveLink, { passive: true });
         updateActiveLink();
 
-        // Contact form
+        // Contact form: opens the visitor's email app with the message filled in
         function handleContact(e) {
             e.preventDefault();
-            alert('Thanks — form submission is not configured in this demo.');
-            e.target.reset();
+            const data = new FormData(e.target);
+            const subject = encodeURIComponent('Portfolio enquiry from ' + data.get('name'));
+            const body = encodeURIComponent(data.get('message') + '\n\nReply to: ' + data.get('email'));
+            window.location.href = 'mailto:mwirigipeterson01@gmail.com?subject=' + subject + '&body=' + body;
+        }
+
+        const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        // Scroll progress bar
+        const bar = document.querySelector('.progress');
+        window.addEventListener('scroll', () => {
+            const max = document.documentElement.scrollHeight - window.innerHeight;
+            bar.style.transform = 'scaleX(' + (max > 0 ? window.scrollY / max : 0) + ')';
+        }, { passive: true });
+
+        // Reveal blocks as they scroll into view
+        if (!calm && 'IntersectionObserver' in window) {
+            const observer = new IntersectionObserver(entries => {
+                entries.filter(en => en.isIntersecting).forEach((en, i) => {
+                    en.target.style.transitionDelay = (i * 0.1) + 's';
+                    en.target.classList.add('in');
+                    observer.unobserve(en.target);
+                    // hand hover effects back once the entrance is done
+                    setTimeout(() => {
+                        en.target.classList.remove('reveal', 'in');
+                        en.target.style.transitionDelay = '';
+                    }, 900 + i * 100);
+                });
+            }, { threshold: 0.08 });
+            document.querySelectorAll('.card, .project, .section-block, .contact-form').forEach(el => {
+                el.classList.add('reveal');
+                observer.observe(el);
+            });
+        }
+
+        // Typing effect for the hero role
+        if (!calm) {
+            const roles = ['Full-Stack Web & App Developer', 'Web Designer', 'Mobile App Developer'];
+            const typed = document.getElementById('typed');
+            let role = 0, length = roles[0].length, deleting = true;
+            function type() {
+                length += deleting ? -1 : 1;
+                typed.textContent = roles[role].slice(0, length);
+                let wait = deleting ? 35 : 70;
+                if (!deleting && length === roles[role].length) { deleting = true; wait = 1800; }
+                else if (deleting && length === 0) { deleting = false; role = (role + 1) % roles.length; wait = 300; }
+                setTimeout(type, wait);
+            }
+            setTimeout(type, 2200);
         }
 
         // Smooth scroll for anchor links
