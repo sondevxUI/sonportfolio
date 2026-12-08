@@ -259,21 +259,21 @@
                             </svg>
                         </span>
                     </a>
-                    <a class="contact-card contact-x" href="https://x.com/yourprofile" title="X" target="_blank" rel="noreferrer">
+                    <a class="contact-card contact-x" href="#" data-soon="X" title="X (coming soon)" aria-label="X, coming soon">
                         <span class="icon">
                             <svg viewBox="0 0 24 24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
                                 <path d="M22.46 6c-.77.34-1.6.57-2.46.68a4.3 4.3 0 001.88-2.37 8.6 8.6 0 01-2.73 1.05 4.28 4.28 0 00-7.3 3.9A12.15 12.15 0 013 4.9a4.28 4.28 0 001.33 5.71 4.25 4.25 0 01-1.94-.54v.05a4.28 4.28 0 003.43 4.2 4.3 4.3 0 01-1.93.07 4.28 4.28 0 004 2.97A8.58 8.58 0 012 19.54a12.09 12.09 0 006.56 1.92c7.88 0 12.2-6.53 12.2-12.2 0-.19 0-.39-.01-.58A8.72 8.72 0 0024 5.5a8.42 8.42 0 01-2.54.7z"/>
                             </svg>
                         </span>
                     </a>
-                    <a class="contact-card contact-facebook" href="https://facebook.com/yourprofile" title="Facebook" target="_blank" rel="noreferrer">
+                    <a class="contact-card contact-facebook" href="#" data-soon="Facebook" title="Facebook (coming soon)" aria-label="Facebook, coming soon">
                         <span class="icon">
                             <svg viewBox="0 0 24 24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
                                 <path d="M22 12a10 10 0 10-11.5 9.9v-7h-2.5V12h2.5V9.5c0-2.4 1.43-3.7 3.62-3.7 1.05 0 2.15.19 2.15.19v2.36h-1.21c-1.2 0-1.57.75-1.57 1.52V12h2.67l-.43 2.93h-2.24v7A10 10 0 0022 12z"/>
                             </svg>
                         </span>
                     </a>
-                    <a class="contact-card contact-instagram" href="https://instagram.com/yourprofile" title="Instagram" target="_blank" rel="noreferrer">
+                    <a class="contact-card contact-instagram" href="#" data-soon="Instagram" title="Instagram (coming soon)" aria-label="Instagram, coming soon">
                         <span class="icon">
                             <svg viewBox="0 0 24 24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
                                 <path d="M7.75 2h8.5A5.75 5.75 0 0122 7.75v8.5A5.75 5.75 0 0116.25 22h-8.5A5.75 5.75 0 012 16.25v-8.5A5.75 5.75 0 017.75 2zm0 1.5A4.25 4.25 0 003.5 7.75v8.5A4.25 4.25 0 007.75 20.5h8.5A4.25 4.25 0 0020.5 16.25v-8.5A4.25 4.25 0 0016.25 3.5h-8.5z"/>
@@ -409,6 +409,14 @@
             }
             setTimeout(type, 2200);
         }
+
+        // Social accounts that are not set up yet
+        document.querySelectorAll('[data-soon]').forEach(link => {
+            link.addEventListener('click', e => {
+                e.preventDefault();
+                alert(link.dataset.soon + ' is coming soon.');
+            });
+        });
 
         // Smooth scroll for anchor links
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
