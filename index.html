@@ -10,6 +10,35 @@
 </head>
 <body>
     <div class="progress" aria-hidden="true"></div>
+    <div class="stage" aria-hidden="true">
+        <div class="glow g1"></div><div class="glow g2"></div>
+        <span class="chip ch1">React</span><span class="chip ch2">Node.js</span><span class="chip ch3">Django</span>
+        <span class="chip ch4">PostgreSQL</span><span class="chip ch5">Stripe</span><span class="chip ch6">M-Pesa</span>
+
+        <div class="layer l-editor"><div class="win">
+            <div class="titlebar"><i></i><i></i><i></i><span class="ttl">store.js &mdash; shop-app &mdash; Visual Studio Code</span></div>
+            <div class="tabs"><b class="on">store.js</b><b>cart.jsx</b><b>api.py</b><b>.env</b></div>
+            <div class="code"><div><i class="ln">1</i><p><b class="c">// SonStore: a live online store</b></p></div><div><i class="ln">2</i><p><b class="k">import</b> { <b class="v">useState</b> } <b class="k">from</b> <b class="s2">'react'</b>;</p></div><div><i class="ln">3</i><p><b class="k">import</b> { <b class="v">loadStripe</b> } <b class="k">from</b> <b class="s2">'@stripe/stripe-js'</b>;</p></div><div><i class="ln">4</i><p>&nbsp;</p></div><div><i class="ln">5</i><p><b class="b">export function</b> <b class="f">Cart</b>() {</p></div><div><i class="ln">6</i><p>  <b class="b">const</b> [<b class="v">items</b>, <b class="v">setItems</b>] = <b class="f">useState</b>([]);</p></div><div><i class="ln">7</i><p>  <b class="b">const</b> <b class="f">add</b> = (<b class="v">p</b>) =&gt; <b class="f">setItems</b>([...<b class="v">items</b>, <b class="v">p</b>]);</p></div><div><i class="ln">8</i><p>  <b class="b">const</b> <b class="v">total</b> = <b class="v">items</b>.<b class="f">reduce</b>((<b class="v">s</b>, <b class="v">p</b>) =&gt; <b class="v">s</b> + <b class="v">p</b>.<b class="v">price</b>, <b class="n">0</b>);</p></div><div><i class="ln">9</i><p>&nbsp;</p></div><div><i class="ln">10</i><p>  <b class="k">return</b> (</p></div><div><i class="ln">11</i><p>    &lt;<b class="t">Checkout</b> <b class="v">total</b>={<b class="v">total</b>} <b class="v">pay</b>=<b class="s2">"M-Pesa"</b> /&gt;</p></div><div><i class="ln">12</i><p>  );</p></div><div><i class="ln">13</i><p>}</p></div><div><i class="ln">14</i><p>&nbsp;</p></div><div><i class="ln">15</i><p><b class="v">app</b>.<b class="f">get</b>(<b class="s2">'/api/products'</b>, <b class="b">async</b> (<b class="v">req</b>, <b class="v">res</b>) =&gt; {</p></div><div><i class="ln">16</i><p>  <b class="v">res</b>.<b class="f">json</b>(<b class="k">await</b> <b class="v">db</b>.<b class="v">products</b>.<b class="f">find</b>());</p></div><div><i class="ln">17</i><p>});</p></div><div class="minimap"></div></div>
+        </div></div>
+
+        <div class="layer l-browser"><div class="win">
+            <div class="titlebar"><i></i><i></i><i></i><div class="url">&#128274; localhost:3000/shop</div><span class="live">&#9679; LIVE</span></div>
+            <div class="page">
+                <div class="shop-nav"><b>SonStore</b><span>Men</span><span>Women</span><span>Deals</span><span class="sp"></span><span class="cartbtn">&#128722;<u id="cartCount">2</u></span></div>
+                <div class="banner"><div><h4>Summer Sale</h4><p>Up to 40% off</p><button tabindex="-1">Shop now</button></div><div class="big">&#128717;&#65039;</div></div>
+                <div class="grid"><div class="pc c1"><div class="im" style="background:linear-gradient(135deg,#ffd6e8,#ff9ac1)">&#128095;</div><p>Sneakers</p><small>KSh 4,500</small><button tabindex="-1">Add to cart</button></div><div class="pc c2"><div class="im" style="background:linear-gradient(135deg,#d9d2ff,#a99bff)">&#127911;</div><p>Headphones</p><small>KSh 6,200</small><button tabindex="-1">Add to cart</button></div><div class="pc c3"><div class="im" style="background:linear-gradient(135deg,#d2f7ee,#8ee6cd)">&#8986;</div><p>Smart Watch</p><small>KSh 8,900</small><button tabindex="-1">Add to cart</button></div><div class="pc c4"><div class="im" style="background:linear-gradient(135deg,#ffe8cf,#ffbd85)">&#128092;</div><p>Backpack</p><small>KSh 3,200</small><button tabindex="-1">Add to cart</button></div></div>
+                <div class="toast">&#10003; Added to cart</div>
+                <div class="pointer"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 2 L4 19 L9 14.5 L12.5 22 L15.5 20.6 L12 13.2 L19 13 Z" fill="#fff" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/></svg></div>
+            </div>
+        </div></div>
+
+        <div class="layer l-term"><div class="win term">
+            <div class="termbar"><b>PROBLEMS</b><b>OUTPUT</b><b class="on">TERMINAL</b></div>
+            <div class="termbody"><div class="roll"><div><span class="g">&#10140;</span> <span class="y">shop-app</span> npm run dev</div><div><span class="d">&#9650; dev server starting&hellip;</span></div><div><span class="g">&#10003;</span> Ready on http://localhost:3000</div><div><span class="d">GET <span class="u">/api/products</span> 200 in 12ms</span></div><div><span class="d">POST <span class="u">/api/cart</span> 201 in 8ms</span></div><div><span class="g">&#10003;</span> Compiled in 142ms</div><div><span class="d">POST <span class="u">/api/checkout/mpesa</span> 200 in 64ms</span></div><div><span class="g">&#10003;</span> Payment confirmed</div><div><span class="d">webhook <span class="u">stripe</span> received</span></div><div><span class="g">&#10003;</span> Hot reload complete</div><div><span class="g">&#10140;</span> <span class="y">shop-app</span> npm run dev</div><div><span class="d">&#9650; dev server starting&hellip;</span></div><div><span class="g">&#10003;</span> Ready on http://localhost:3000</div><div><span class="d">GET <span class="u">/api/products</span> 200 in 12ms</span></div><div><span class="d">POST <span class="u">/api/cart</span> 201 in 8ms</span></div><div><span class="g">&#10003;</span> Compiled in 142ms</div><div><span class="d">POST <span class="u">/api/checkout/mpesa</span> 200 in 64ms</span></div><div><span class="g">&#10003;</span> Payment confirmed</div><div><span class="d">webhook <span class="u">stripe</span> received</span></div><div><span class="g">&#10003;</span> Hot reload complete</div></div></div>
+        </div></div>
+    </div>
+    <div class="statusbar" aria-hidden="true"><span>main*</span><span>&#8635; 0 &#9888; 0</span><span class="sb-live">Live Server: 3000</span><span class="sp"></span><span class="sb-hide">Ln 16, Col 38</span><span class="sb-hide">UTF-8</span><span>JavaScript</span><span class="sb-hide">&#10003; Prettier</span></div>
+
     <header class="site-header">
         <div class="sidebar">
             <button class="menu-toggle" aria-label="Toggle navigation" type="button">
@@ -35,80 +64,7 @@
                         <p class="lead">I build responsive and user-friendly web applications using modern technologies, that bring products to life. My support method will transform your brilliant ideas into a real prototype, then into a profitable business. Reach out to me and together we actualise what was once a dream.</p>
                         <p><a class="cta" href="#projects">See my work</a></p>
                     </div>
-                    <div class="hero-visual" role="img" aria-label="UI/UX developer illustration: a wireframed web page beside a code panel, colour palette and type sample">
-                        <svg viewBox="0 0 420 350" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                            <defs>
-                                <linearGradient id="hvAccent" x1="0" y1="0" x2="1" y2="0">
-                                    <stop offset="0" stop-color="#47c1ff"/>
-                                    <stop offset="1" stop-color="#7fb3ff"/>
-                                </linearGradient>
-                                <linearGradient id="hvCoral" x1="0" y1="0" x2="1" y2="1">
-                                    <stop offset="0" stop-color="#ff4f6d"/>
-                                    <stop offset="1" stop-color="#ff8a5e"/>
-                                </linearGradient>
-                                <radialGradient id="hvGlow" cx="0.5" cy="0.5" r="0.5">
-                                    <stop offset="0" stop-color="#47c1ff" stop-opacity="0.28"/>
-                                    <stop offset="1" stop-color="#47c1ff" stop-opacity="0"/>
-                                </radialGradient>
-                            </defs>
-                            <ellipse cx="210" cy="175" rx="205" ry="165" fill="url(#hvGlow)"/>
-
-                            <!-- Browser window with wireframe -->
-                            <rect x="20" y="30" width="300" height="240" rx="16" fill="#0a273e" stroke="#47c1ff" stroke-opacity="0.35"/>
-                            <circle cx="42" cy="52" r="4.5" fill="#ff5f57"/>
-                            <circle cx="58" cy="52" r="4.5" fill="#febc2e"/>
-                            <circle cx="74" cy="52" r="4.5" fill="#28c840"/>
-                            <rect x="96" y="45" width="200" height="14" rx="7" fill="#ffffff" fill-opacity="0.08"/>
-                            <rect x="36" y="76" width="152" height="14" rx="7" fill="url(#hvAccent)"/>
-                            <rect x="36" y="100" width="126" height="8" rx="4" fill="#9cb7ce" fill-opacity="0.55"/>
-                            <rect x="36" y="116" width="138" height="8" rx="4" fill="#9cb7ce" fill-opacity="0.35"/>
-                            <rect x="36" y="140" width="76" height="24" rx="12" fill="url(#hvCoral)"/>
-                            <rect x="204" y="76" width="100" height="92" rx="12" fill="#ffffff" fill-opacity="0.05" stroke="#9cb7ce" stroke-opacity="0.4" stroke-dasharray="4 4"/>
-                            <path d="M204 76 L304 168 M304 76 L204 168" stroke="#9cb7ce" stroke-opacity="0.25"/>
-                            <rect x="36" y="184" width="82" height="64" rx="10" fill="#ffffff" fill-opacity="0.06"/>
-                            <rect x="128" y="184" width="82" height="64" rx="10" fill="#ffffff" fill-opacity="0.06"/>
-                            <rect x="220" y="184" width="84" height="64" rx="10" fill="#ffffff" fill-opacity="0.06"/>
-                            <circle cx="52" cy="200" r="6" fill="#47c1ff"/>
-                            <circle cx="144" cy="200" r="6" fill="#b26cff"/>
-                            <circle cx="236" cy="200" r="6" fill="#51d880"/>
-
-                            <!-- Selection box + cursor -->
-                            <rect x="198" y="70" width="112" height="104" rx="6" fill="none" stroke="#47c1ff" stroke-width="1.5"/>
-                            <rect x="194" y="66" width="8" height="8" fill="#ffffff" stroke="#47c1ff"/>
-                            <rect x="306" y="66" width="8" height="8" fill="#ffffff" stroke="#47c1ff"/>
-                            <rect x="194" y="170" width="8" height="8" fill="#ffffff" stroke="#47c1ff"/>
-                            <rect x="306" y="170" width="8" height="8" fill="#ffffff" stroke="#47c1ff"/>
-                            <path d="M262 128 L262 156 L269 150 L274 162 L279 160 L274 148 L283 148 Z" fill="#ffffff" stroke="#061928" stroke-width="1.2" stroke-linejoin="round"/>
-
-                            <!-- Code panel -->
-                            <rect x="166" y="222" width="236" height="112" rx="14" fill="#061928" stroke="#7fb3ff" stroke-opacity="0.45"/>
-                            <g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5">
-                                <text x="182" y="246" fill="#7fb3ff">const <tspan fill="#eef7fb">ux</tspan> <tspan fill="#9cb7ce">=</tspan> {</text>
-                                <text x="196" y="264" fill="#eef7fb">empathy<tspan fill="#9cb7ce">:</tspan> <tspan fill="#51d880">true</tspan>,</text>
-                                <text x="196" y="282" fill="#eef7fb">prototype<tspan fill="#9cb7ce">:</tspan> <tspan fill="#ffb27a">"Figma"</tspan>,</text>
-                                <text x="196" y="300" fill="#eef7fb">ship<tspan fill="#9cb7ce">:</tspan> <tspan fill="#ffb27a">"React"</tspan></text>
-                                <text x="182" y="318" fill="#eef7fb">};</text>
-                            </g>
-
-                            <!-- Colour palette -->
-                            <circle cx="358" cy="56" r="14" fill="#47c1ff"/>
-                            <circle cx="358" cy="92" r="14" fill="#7fb3ff"/>
-                            <circle cx="358" cy="128" r="14" fill="#ff8a5e"/>
-                            <circle cx="358" cy="164" r="14" fill="#b26cff"/>
-
-                            <!-- Type sample -->
-                            <rect x="334" y="190" width="68" height="46" rx="12" fill="#0a273e" stroke="#47c1ff" stroke-opacity="0.35"/>
-                            <text x="368" y="223" text-anchor="middle" font-family="Georgia,serif" font-size="26" font-weight="700" fill="#eef7fb">Aa</text>
-
-                            <!-- Pen tool curve with anchor handles -->
-                            <path d="M28 322 C 58 276, 96 346, 148 296" fill="none" stroke="#47c1ff" stroke-width="2.5" stroke-linecap="round"/>
-                            <path d="M28 322 L48 296 M148 296 L128 322" stroke="#9cb7ce" stroke-opacity="0.6" stroke-dasharray="3 3"/>
-                            <rect x="23" y="317" width="10" height="10" fill="#ffffff" stroke="#47c1ff" stroke-width="1.5"/>
-                            <rect x="143" y="291" width="10" height="10" fill="#ffffff" stroke="#47c1ff" stroke-width="1.5"/>
-                            <circle cx="48" cy="296" r="3.5" fill="#47c1ff"/>
-                            <circle cx="128" cy="322" r="3.5" fill="#47c1ff"/>
-                        </svg>
-                    </div>
+                    
                 </div>
             </section>
 
@@ -393,6 +349,41 @@
                 observer.observe(el);
             });
         }
+
+        // Live code-editor scene behind the page
+        (function () {
+            const stage = document.querySelector('.stage');
+            const count = document.getElementById('cartCount');
+            const pointer = stage.querySelector('.pointer');
+            if (calm) return;
+
+            const lines = Array.from(stage.querySelectorAll('.code p'));
+            lines.forEach(l => l.style.setProperty('--n', l.textContent.length));
+            function typeAll() {
+                stage.classList.remove('typing');
+                void stage.offsetWidth;
+                let t = 0.5;
+                lines.forEach(l => {
+                    const d = Math.max(l.textContent.length * 0.045, 0.2);
+                    l.style.setProperty('--d', d + 's');
+                    l.style.setProperty('--t', t + 's');
+                    t += d + 0.2;
+                });
+                stage.classList.add('typing');
+                setTimeout(typeAll, (t + 6) * 1000);
+            }
+            typeAll();
+
+            function bump() {
+                count.textContent = (parseInt(count.textContent, 10) % 9) + 1;
+                count.classList.remove('pop'); void count.offsetWidth; count.classList.add('pop');
+            }
+            function cycle() { setTimeout(bump, 2400); setTimeout(bump, 5400); }
+            pointer.addEventListener('animationiteration', cycle);
+            cycle();
+
+            window.addEventListener('scroll', () => stage.style.setProperty('--sy', window.scrollY), { passive: true });
+        })();
 
         // Typing effect for the hero role
         if (!calm) {
