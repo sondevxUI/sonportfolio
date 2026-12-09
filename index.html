@@ -364,10 +364,10 @@
                 void stage.offsetWidth;
                 let t = 0.5;
                 lines.forEach(l => {
-                    const d = Math.max(l.textContent.length * 0.045, 0.2);
+                    const d = Math.max(l.textContent.length * 0.085, 0.3);
                     l.style.setProperty('--d', d + 's');
                     l.style.setProperty('--t', t + 's');
-                    t += d + 0.2;
+                    t += d + 0.55;
                 });
                 stage.classList.add('typing');
                 setTimeout(typeAll, (t + 6) * 1000);
@@ -393,8 +393,8 @@
             function type() {
                 length += deleting ? -1 : 1;
                 typed.textContent = roles[role].slice(0, length);
-                let wait = deleting ? 35 : 70;
-                if (!deleting && length === roles[role].length) { deleting = true; wait = 1800; }
+                let wait = deleting ? 70 : 130;
+                if (!deleting && length === roles[role].length) { deleting = true; wait = 2800; }
                 else if (deleting && length === 0) { deleting = false; role = (role + 1) % roles.length; wait = 300; }
                 setTimeout(type, wait);
             }
